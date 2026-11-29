@@ -55,9 +55,9 @@ next-env.d.ts
 # DEV STUB plates cut from the montage: never ship
 /public/assets/plates-stub/
 
-# User-supplied demo pet photos: rights not verified, keep out of git (see public/assets/CREDITS.md)
+# User-supplied demo pet photo originals (may carry EXIF): stay local.
+# The processed copies in public/assets/demo-pets/ are committed (owner approval, see public/assets/CREDITS.md)
 /animal_picture/
-/public/assets/demo-pets/
 
 # Partner logos: originals and derived files stay out of git until permission is confirmed
 /partner_logo/

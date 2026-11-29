@@ -87,7 +87,7 @@ Later: Lenis + GSAP ScrollTrigger + R3F (landing only, lazy chunk).
 
 - **Decision 2026-10-24:** database and SMTP are deferred; UI is built first. All pet data goes through `src/lib/pets/repository.ts` (`listPets`, `getPet`, `listPartners`). Today it reads demo fixtures (`demo-data.ts`); later the same functions query Supabase. UI never imports fixtures directly.
 - Demo fixtures use "days ago" offsets, so "last confirmed" stays realistic. Two listings are deliberately stale (> 14 days) to exercise R5 ranking.
-- Demo pets show team-supplied photos from `public/assets/demo-pets/<code>.webp` when the file exists (git-ignored, rights not verified, see CREDITS.md); otherwise `PetIllustration`. `PetMedia` picks between them. Real listings: partner photos with consent only.
+- Demo pets show team-supplied photos from `public/assets/demo-pets/<code>.webp` when the file exists (committed 2026-11-29 at the owner's request; originals in `animal_picture/` stay git-ignored; rights not verified, see CREDITS.md); otherwise `PetIllustration`. `PetMedia` picks between them. Real listings: partner photos with consent only.
 - `submitInterest` validates with the shared zod schema but stores nothing; the success state says nothing was passed on yet.
 
 ## Navigation (2026-10-25)
