@@ -29,18 +29,26 @@ export function resolveEntryGate(pathname: string): EntryGateStatus {
   return status;
 }
 
-export function setEntryGateStatus(next: EntryGateStatus) {
+/**
+ * How the gate was left. `answer` = Pets / Cute bbies (the intent dialog always follows);
+ * `skip` = Skip link or Esc; `none` = the gate never showed on this load.
+ */
+export type EntryGateExit = "answer" | "skip" | "none";
+
+export function setEntryGateStatus(next: "gag"): void;
+export function setEntryGateStatus(next: "done", via: Exclude<EntryGateExit, "none">): void;
+export function setEntryGateStatus(next: "gag" | "done", via?: EntryGateExit) {
   status = next;
-  if (next === "done") window.dispatchEvent(new Event(DONE_EVENT));
+  if (next === "done") window.dispatchEvent(new CustomEvent<EntryGateExit>(DONE_EVENT, { detail: via }));
 }
 
 /** Run `cb` once the gate is out of the way (now, if it never shows). Never runs while the 502 is up. */
-export function onEntryGateDone(pathname: string, cb: () => void) {
+export function onEntryGateDone(pathname: string, cb: (via: EntryGateExit) => void) {
   if (resolveEntryGate(pathname) === "done") {
-    cb();
+    cb("none");
     return () => {};
   }
-  const onDone = () => cb();
+  const onDone = (e: Event) => cb((e as CustomEvent<EntryGateExit>).detail ?? "skip");
   window.addEventListener(DONE_EVENT, onDone, { once: true });
   return () => window.removeEventListener(DONE_EVENT, onDone);
 }

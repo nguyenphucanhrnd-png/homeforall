@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { afterFirstPaint, isBot } from "@/lib/first-visit";
 import { setScrollLock } from "@/lib/scroll-lock";
-import { onEntryGateDone } from "@/components/entry-gate/gate-state";
+import { onEntryGateDone, resolveEntryGate } from "@/components/entry-gate/gate-state";
 import { cn } from "@/lib/utils";
 import { ENTRY_INTENTS, type EntryIntent } from "./intents";
 
@@ -61,20 +61,19 @@ export function EntryIntentDialog() {
 
   const close = useCallback(() => ref.current?.close(), []);
 
-  // First visit of the session: home page only, after first paint.
+  // Home page only. Chain: entry gate first (it waits for first paint), then this dialog.
   useEffect(() => {
     if (pathname !== "/") return;
+    if (resolveEntryGate("/") !== "done") {
+      // Pets / Cute bbies: always ask (every load). Skip / Esc: first visit of the session only.
+      return onEntryGateDone("/", (via) => {
+        if (via === "answer" || !seenThisSession()) show(null);
+      });
+    }
+    // No gate on this load: first visit of the session only, after first paint.
     const asked = location.hash === ENTRY_INTENT_HASH;
     if (!asked && (location.hash || seenThisSession() || isBot())) return;
-    // Chain: entry gate first (if it shows), then this dialog.
-    let stopWaiting = () => {};
-    const stopPaint = afterFirstPaint(() => {
-      stopWaiting = onEntryGateDone("/", () => show(null));
-    });
-    return () => {
-      stopPaint();
-      stopWaiting();
-    };
+    return afterFirstPaint(() => show(null));
   }, [pathname, show]);
 
   // Footer link (any page), or a #need link followed on the same page.
