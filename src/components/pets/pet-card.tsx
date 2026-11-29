@@ -1,4 +1,5 @@
-import { CalendarClock, MapPin, ShieldCheck, Syringe, TriangleAlert, Users } from "lucide-react";
+import { CalendarClock, House, MapPin, ShieldCheck, Syringe, TriangleAlert, Users } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -10,10 +11,22 @@ import { PetMedia } from "./pet-media";
 import { SaveButton } from "./save-button";
 import { StatusChip } from "./status-chip";
 
-export async function PetCard({ pet, now, locale }: { pet: Pet; now: Date; locale: Locale }) {
-  const [t, f] = await Promise.all([
+export async function PetCard({
+  pet,
+  now,
+  locale,
+  after,
+}: {
+  pet: Pet;
+  now: Date;
+  locale: Locale;
+  /** Adopted pets ("Đã có nhà"): days at home and the latest public update's photo. */
+  after?: { days: number; thumb: { src: string; blur: string | null } | null };
+}) {
+  const [t, f, ta] = await Promise.all([
     getTranslations({ locale, namespace: "pets" }),
     getTranslations({ locale, namespace: "pets.filters" }),
+    getTranslations({ locale, namespace: "after" }),
   ]);
   const stale = isStale(pet, now);
 
@@ -37,10 +50,31 @@ export async function PetCard({ pet, now, locale }: { pet: Pet; now: Date; local
           className="transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
         />
         <SaveButton code={pet.code} name={pet.name} className="absolute top-3 right-3 z-10" />
+        {after?.thumb && (
+          <span className="absolute bottom-3 left-3 block size-16 overflow-hidden rounded-md bg-cream-50 ring-3 ring-white">
+            <Image
+              src={after.thumb.src}
+              alt={ta("card.latestAlt", { name: pet.name })}
+              fill
+              sizes="64px"
+              placeholder={after.thumb.blur ? "blur" : "empty"}
+              blurDataURL={after.thumb.blur ?? undefined}
+              unoptimized={after.thumb.src.startsWith("/api/")}
+              className="object-cover"
+            />
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <StatusChip status={pet.status} label={t(`status.${pet.status}`)} className="self-start" />
+        {after ? (
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-white px-3 py-1 text-sm font-bold text-success ring-1 ring-success/40 ring-inset">
+            <House aria-hidden="true" className="size-4" />
+            {ta("card.days", { days: after.days })}
+          </span>
+        ) : (
+          <StatusChip status={pet.status} label={t(`status.${pet.status}`)} className="self-start" />
+        )}
         <h3 className="text-2xl font-bold text-ink">
           <Link
             href={`/pets/${pet.code}`}
@@ -67,6 +101,7 @@ export async function PetCard({ pet, now, locale }: { pet: Pet; now: Date; local
             ))}
           </ul>
         )}
+        {!after && (
         <p className={`mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold ${stale ? "text-warning" : "text-muted"}`}>
           {stale ? (
             <TriangleAlert aria-hidden="true" className="size-4" />
@@ -75,6 +110,7 @@ export async function PetCard({ pet, now, locale }: { pet: Pet; now: Date; local
           )}
           {stale ? t("card.stale") : t("card.updated", { time: relativeDays(pet.lastConfirmedAt, now, locale) })}
         </p>
+        )}
       </div>
     </article>
   );

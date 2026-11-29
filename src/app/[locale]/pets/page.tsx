@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { SceneHeader } from "@/components/world/scene-header";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { adoptionCards } from "@/lib/after/summary";
 import { countActiveFilters, parsePetFilters } from "@/lib/pets/filter";
 import { listPets } from "@/lib/pets/repository";
 
@@ -44,13 +45,25 @@ async function Results({
   locale: Locale;
   searchParams: PageProps<"/[locale]/pets">["searchParams"];
 }) {
-  const filters = parsePetFilters(await searchParams);
-  const [{ pets, partners, now }, { pets: ignoringWard }, t] = await Promise.all([
+  const raw = await searchParams;
+  const filters = parsePetFilters(raw);
+  const [{ pets, partners, now }, { pets: ignoringWard }, t, ta] = await Promise.all([
     listPets(filters),
     // Ward counts reflect every other active filter (AND across groups).
     listPets({ ...filters, ward: [] }),
     getTranslations({ locale, namespace: "pets" }),
+    getTranslations({ locale, namespace: "after" }),
   ]);
+  const after = filters.status === "adopted" ? adoptionCards(pets, now) : {};
+  // "Đang tìm nhà | Đã có nhà": plain links (work without JS), every other parameter kept.
+  const statusHref = (status: "available" | "adopted") => {
+    const next = new URLSearchParams();
+    for (const [k, v] of Object.entries(raw))
+      if (k !== "status" && v !== undefined) (Array.isArray(v) ? v : [v]).forEach((x) => next.append(k, x));
+    if (status === "adopted") next.set("status", "adopted");
+    const q = next.toString();
+    return q ? `/pets?${q}` : "/pets";
+  };
   const wardCounts: Record<string, number> = {};
   for (const p of ignoringWard) wardCounts[p.ward] = (wardCounts[p.ward] ?? 0) + 1;
 
@@ -64,6 +77,22 @@ async function Results({
         />
       </aside>
       <section aria-labelledby="results-heading" className="col-span-12 space-y-6 lg:col-span-9">
+        <nav aria-label={ta("list.label")} className="inline-flex rounded-full bg-white p-1 shadow-soft">
+          {(["available", "adopted"] as const).map((s) => (
+            <Link
+              key={s}
+              href={statusHref(s)}
+              aria-current={filters.status === s ? "page" : undefined}
+              className={
+                filters.status === s
+                  ? "inline-flex min-h-11 items-center rounded-full bg-blue-800 px-5 font-bold text-white no-underline"
+                  : "inline-flex min-h-11 items-center rounded-full px-5 font-semibold text-ink no-underline hover:bg-cream-50"
+              }
+            >
+              {ta(`list.${s}`)}
+            </Link>
+          ))}
+        </nav>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2
             id="results-heading"
@@ -81,7 +110,7 @@ async function Results({
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {pets.map((pet) => (
               <li key={pet.code} className="flex">
-                <PetCard pet={pet} now={now} locale={locale} />
+                <PetCard pet={pet} now={now} locale={locale} after={after[pet.code]} />
               </li>
             ))}
           </ul>

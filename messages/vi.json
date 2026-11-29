@@ -957,5 +957,224 @@
     },
     "skip": "Xem trang trước đã",
     "reopen": "Bạn cần gì?"
+  },
+  "after": {
+    "sectionTitle": "Sau khi về nhà",
+    "chipDays": "Đã có nhà · {days, plural, other {# ngày}}",
+    "adopterLine": "Gia đình mới: {name}",
+    "summary": "Gần nhất ({time}): {text}",
+    "dayLabel": "Ngày {day} ở nhà",
+    "rescueNote": "Lời nhắn từ nhóm cứu hộ",
+    "adoptedAside": "Đã về nhà mới {time}.",
+    "empty": {
+      "title": "Chưa có cập nhật công khai",
+      "body": "Khi gia đình mới chia sẻ tình hình của {name}, cập nhật sẽ hiện ở đây."
+    },
+    "health": {
+      "title": "Sức khỏe gần nhất",
+      "asOf": "Theo cập nhật ngày {date}",
+      "mood": "Tâm trạng",
+      "energy": "Năng lượng",
+      "appetite": "Ăn uống",
+      "weight": "Cân nặng",
+      "weightValue": "{kg} kg",
+      "sparkLabel": "Cân nặng của {name} qua {count} lần ghi: từ {first} kg (ngày {firstDay}) đến {last} kg (ngày {lastDay}).",
+      "sparkStart": "Ngày {day}",
+      "sparkEnd": "Ngày {day}",
+      "lastVet": "Lần khám thú y gần nhất",
+      "nextDue": "Hẹn khám tiếp",
+      "none": "Chưa ghi",
+      "disclaimer": "Thông tin do người nhận nuôi chia sẻ, không thay thế tư vấn thú y."
+    },
+    "moods": {
+      "happy": "Vui vẻ",
+      "calm": "Điềm tĩnh",
+      "shy": "Nhút nhát",
+      "playful": "Ham chơi",
+      "anxious": "Lo lắng"
+    },
+    "energies": {
+      "low": "Thấp",
+      "normal": "Bình thường",
+      "high": "Cao"
+    },
+    "appetites": {
+      "poor": "Kém",
+      "normal": "Bình thường",
+      "good": "Tốt"
+    },
+    "kinds": {
+      "checkin": "Cập nhật",
+      "photo": "Ảnh",
+      "vet": "Khám thú y",
+      "milestone": "Cột mốc"
+    },
+    "filter": {
+      "label": "Lọc nhật ký",
+      "all": "Tất cả",
+      "health": "Sức khỏe",
+      "photos": "Ảnh",
+      "milestones": "Cột mốc"
+    },
+    "timelineTitle": "Nhật ký",
+    "more": "Xem thêm",
+    "noMatch": "Chưa có cập nhật nào trong mục này.",
+    "thanks": "Cảm ơn bé ♥",
+    "thanksCount": "{count, plural, other {# lời cảm ơn}}",
+    "thanksDone": "Đã gửi lời cảm ơn",
+    "menu": "Tùy chọn khác",
+    "report": "Báo cáo",
+    "reportTitle": "Báo cáo cập nhật này",
+    "reportReason": "Lý do",
+    "reportReasons": {
+      "personal_info": "Lộ thông tin cá nhân",
+      "not_this_pet": "Không phải bé này",
+      "inappropriate": "Nội dung không phù hợp",
+      "other": "Lý do khác"
+    },
+    "reportSend": "Gửi báo cáo",
+    "reportDone": "Cảm ơn bạn. Quản trị viên sẽ xem lại cập nhật này.",
+    "photoAlt": "Ảnh của {name} – ngày {day} ở nhà mới",
+    "photoOpen": "Phóng to ảnh {n} của ngày {day}",
+    "lightbox": {
+      "title": "Ảnh của {name}",
+      "prev": "Ảnh trước",
+      "next": "Ảnh sau",
+      "close": "Đóng",
+      "position": "{n} / {total}"
+    },
+    "visibility": {
+      "label": "Ai được xem?",
+      "public": "Công khai",
+      "rescue": "Chỉ nhóm cứu hộ",
+      "private": "Chỉ mình tôi",
+      "publicHint": "Ai cũng xem được trên hồ sơ của bé.",
+      "rescueHint": "Bạn và nhóm cứu hộ đã trao bé.",
+      "privateHint": "Chỉ bạn thấy, như một cuốn nhật ký riêng."
+    },
+    "hidden": "Đã được quản trị viên ẩn",
+    "unavailable": "Tính năng đang được bật. Bạn quay lại sau nhé.",
+    "claim": {
+      "open": "Bạn là người nhận nuôi bé?",
+      "title": "Xác nhận bạn là người nhận nuôi {name}",
+      "intro": "Nhập mã nhận nuôi mà nhóm cứu hộ đã gửi cho bạn khi trao bé.",
+      "code": "Mã nhận nuôi (8 ký tự)",
+      "firstName": "Tên của bạn",
+      "firstNameHint": "Chỉ tên gọi, ví dụ “Lan” hoặc “Gia đình cô Hoa”. Tên này hiện công khai cùng cập nhật.",
+      "consent": "Mình đồng ý chia sẻ cập nhật về bé với nhóm cứu hộ đã trao bé.",
+      "submit": "Xác nhận",
+      "submitting": "Đang kiểm tra…",
+      "success": "Đã xác nhận. Giờ bạn có thể cập nhật tình hình của {name}.",
+      "errors": {
+        "bad_code": "Mã chưa đúng. Bạn kiểm tra lại với nhóm cứu hộ nhé.",
+        "rate_limited": "Bạn đã thử nhiều lần. Vui lòng đợi một lúc rồi thử lại.",
+        "invalid": "Vui lòng kiểm tra lại các ô và đánh dấu đồng ý.",
+        "generic": "Có lỗi xảy ra. Bạn thử lại sau nhé."
+      }
+    },
+    "composer": {
+      "open": "Cập nhật tình hình của bé",
+      "title": "Cập nhật về {name}",
+      "step": "Bước {n}/3",
+      "next": "Tiếp",
+      "back": "Quay lại",
+      "stepHow": "Bé thế nào?",
+      "stepCare": "Sức khỏe",
+      "stepShare": "Ghi chú và ảnh",
+      "weight": "Cân nặng (kg, không bắt buộc)",
+      "weightHint": "Từ 0,1 đến 40 kg, một chữ số thập phân.",
+      "vet": "Hôm nay có đi khám thú y?",
+      "nextDue": "Ngày hẹn khám tiếp (không bắt buộc)",
+      "note": "Ghi chú",
+      "noteCounter": "{count}/500",
+      "noteHint": "Không ghi số điện thoại, email hay đường link.",
+      "photos": "Ảnh (tối đa 6)",
+      "photoHint": "Chỉ đăng ảnh của bé; tránh khuôn mặt người, biển số xe, địa chỉ.",
+      "addPhotos": "Chọn ảnh",
+      "removePhoto": "Bỏ ảnh {n}",
+      "photoPreviewAlt": "Ảnh sẽ đăng, số {n}",
+      "preparing": "Đang chuẩn bị ảnh…",
+      "worried": "Mình hơi lo",
+      "worriedHint": "Đánh dấu nếu có điều khiến bạn băn khoăn về sức khỏe của bé.",
+      "clear": "Bỏ chọn",
+      "publish": "Đăng cập nhật",
+      "publishing": "Đang đăng… {percent}%",
+      "success": "Đã đăng cập nhật.",
+      "viewTimeline": "Xem nhật ký",
+      "photoFailed": "Không đọc được ảnh “{name}”, ảnh này sẽ không được đăng.",
+      "errors": {
+        "note_contact": "Ghi chú có số điện thoại, email hoặc đường link. Bạn bỏ đi giúp nhé.",
+        "note_too_long": "Ghi chú tối đa 500 ký tự.",
+        "photo_type": "Chỉ nhận ảnh JPEG, PNG, WebP hoặc HEIC.",
+        "photo_too_large": "Mỗi ảnh tối đa 8 MB.",
+        "photo_unreadable": "Không đọc được một ảnh. Bạn thử ảnh khác nhé.",
+        "photo_limit": "Tối đa 6 ảnh mỗi lần.",
+        "rate_limited": "Hôm nay bạn đã đăng nhiều cập nhật. Thử lại vào ngày mai nhé.",
+        "invalid": "Hãy chọn ít nhất một mục hoặc viết vài dòng.",
+        "forbidden": "Trình duyệt này chưa được xác nhận là người nhận nuôi bé.",
+        "generic": "Có lỗi xảy ra. Bạn thử lại sau nhé."
+      }
+    },
+    "edit": {
+      "edit": "Sửa",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "delete": "Xóa",
+      "confirmDelete": "Xóa cập nhật này? Không thể hoàn tác.",
+      "removePhoto": "Xóa ảnh {n}",
+      "saved": "Đã lưu.",
+      "deleted": "Đã xóa cập nhật."
+    },
+    "concern": {
+      "text": "Nếu bé ăn rất ít, nôn, tiêu chảy hoặc lờ đờ hơn 24 giờ, hãy liên hệ thú y.",
+      "cta": "Xem bản đồ phòng khám"
+    },
+    "cadence": {
+      "text": "{name} đã về nhà được {day} ngày. Bạn chia sẻ tình hình của bé nhé?",
+      "cta": "Cập nhật ngay",
+      "dismiss": "Để sau"
+    },
+    "ownerNote": "Bạn đang xem với tư cách người nhận nuôi: cập nhật “Chỉ nhóm cứu hộ” và “Chỉ mình tôi” chỉ hiện với bạn.",
+    "myPets": {
+      "title": "Bé của tôi",
+      "lead": "Những bé mà trình duyệt này đã xác nhận là người nhận nuôi.",
+      "empty": "Chưa có bé nào. Mở hồ sơ của bé và bấm “Bạn là người nhận nuôi bé?” để bắt đầu.",
+      "lastUpdate": "Cập nhật gần nhất {time}",
+      "noUpdate": "Chưa có cập nhật",
+      "open": "Mở trang của {name}",
+      "browse": "Xem các bé đã có nhà"
+    },
+    "card": {
+      "days": "Đã có nhà · {days, plural, other {# ngày}}",
+      "latestAlt": "Ảnh mới nhất của {name}"
+    },
+    "list": {
+      "label": "Trạng thái",
+      "available": "Đang tìm nhà",
+      "adopted": "Đã có nhà"
+    },
+    "followUp": {
+      "title": "Theo dõi sau nhận nuôi",
+      "lead": "Các bé nhóm đã trao và cập nhật mới nhất từ gia đình mới. Trang chỉ để đọc.",
+      "key": "Mã truy cập của nhóm",
+      "keySubmit": "Mở danh sách",
+      "keyWrong": "Mã truy cập chưa đúng.",
+      "notConfigured": "Trang này chưa được bật.",
+      "org": "Nhóm",
+      "allOrgs": "Tất cả các nhóm",
+      "filter": "Lọc",
+      "cols": {
+        "pet": "Bé",
+        "adopter": "Người nhận nuôi",
+        "days": "Ở nhà",
+        "last": "Cập nhật gần nhất",
+        "latest": "Tình hình gần nhất"
+      },
+      "days": "{days, plural, other {# ngày}}",
+      "stale": "Chưa có cập nhật > 30 ngày",
+      "never": "Chưa có",
+      "empty": "Chưa có bé nào đã có nhà.",
+      "noConsent": "Gia đình chưa đồng ý chia sẻ: chỉ thấy cập nhật công khai."
+    }
   }
 }

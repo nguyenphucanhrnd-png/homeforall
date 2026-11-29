@@ -2,6 +2,8 @@ import "server-only";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { connection } from "next/server";
+import { listAdoptions } from "@/lib/after/repository";
+import { FEATURE_AFTER_ADOPTION } from "@/lib/flags";
 import { buildDemoPartners, buildDemoPets } from "./demo-data";
 import { filterPets, LISTED_STATUSES, type PetFilters } from "./filter";
 import type { Partner, Pet } from "./types";
@@ -18,7 +20,12 @@ const demoPhoto = (code: string) =>
 async function snapshot() {
   await connection(); // per request: "last confirmed" is relative to now
   const now = new Date();
-  const pets = buildDemoPets(now).map((p) => ({ ...p, photos: demoPhoto(p.code) }));
+  // Pets with an active adoption are "adopted" from their adoption date ("Sau khi về nhà").
+  const adopted = new Map(FEATURE_AFTER_ADOPTION ? listAdoptions(now).map((a) => [a.petCode, a.adoptedOn]) : []);
+  const pets = buildDemoPets(now).map((p): Pet => {
+    const adoptedOn = adopted.get(p.code) ?? null;
+    return { ...p, photos: demoPhoto(p.code), ...(adoptedOn && { status: "adopted", adoptedOn }) };
+  });
   return { now, pets, partners: buildDemoPartners(now) };
 }
 
@@ -35,6 +42,6 @@ export async function getPet(code: string): Promise<{ now: Date; pet: Pet; partn
   const { now, pets, partners } = await snapshot();
   const pet = pets.find((p) => p.code.toLowerCase() === code.toLowerCase());
   const partner = partners.find((o) => o.slug === pet?.partnerSlug);
-  if (!pet || !partner || !LISTED_STATUSES.includes(pet.status)) return null;
+  if (!pet || !partner || !(LISTED_STATUSES.includes(pet.status) || pet.status === "adopted")) return null;
   return { now, pet, partner };
 }

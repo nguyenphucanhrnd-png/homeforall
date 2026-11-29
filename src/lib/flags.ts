@@ -6,6 +6,12 @@ export const FEATURE_REPORT = true;
 /** Any public list or map of reports. Stays OFF: live locations of free-roaming animals are never published. */
 export const FEATURE_PUBLIC_REPORT = false;
 
+/** "Sau khi về nhà": post-adoption timeline, adopter claim, follow-up list. */
+export const FEATURE_AFTER_ADOPTION = true;
+
+/** Only the adopter's composer (posting/editing updates). Needs FEATURE_AFTER_ADOPTION. */
+export const FEATURE_ADOPTER_POSTING = true;
+
 /**
  * One site-wide honesty note (footer + /about) instead of per-item "demo" labels:
  * some pet profiles, map points, contacts and partner content are sample data or proposals.

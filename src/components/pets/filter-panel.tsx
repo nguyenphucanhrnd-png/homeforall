@@ -57,6 +57,8 @@ export function FilterPanel({
       if (key !== "ward" && typeof value === "string" && value !== "") next.append(key, value);
     const sort = params.get("sort");
     if (sort) next.set("sort", sort);
+    const status = params.get("status"); // "Đã có nhà" tab survives filter changes
+    if (status) next.set("status", status);
     // Wards as one readable, shareable parameter: ?ward=an-khanh,an-phu (OR within the group).
     const parts = [
       nextWards.length ? `ward=${nextWards.map(encodeURIComponent).join(",")}` : "",

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { AfterSection } from "@/components/after/after-section";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { HealthTimeline } from "@/components/pets/health-timeline";
@@ -58,12 +59,14 @@ async function Profile({ params }: { params: Params }) {
   if (!found) notFound();
   const { pet, partner, now } = found;
 
-  const [t, tp, f, nav] = await Promise.all([
+  const [t, tp, f, nav, ta] = await Promise.all([
     getTranslations({ locale, namespace: "petProfile" }),
     getTranslations({ locale, namespace: "pets" }),
     getTranslations({ locale, namespace: "pets.filters" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "after" }),
   ]);
+  const adopted = pet.status === "adopted";
   const stale = isStale(pet, now);
   const shareUrl = new URL(`/${locale}/pets/${pet.code}`, publicEnv.NEXT_PUBLIC_SITE_URL).toString();
   const verified = (
@@ -110,7 +113,12 @@ async function Profile({ params }: { params: Params }) {
             {verified}
           </div>
 
-          {stale ? (
+          {adopted ? (
+            <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+              <CalendarClock aria-hidden="true" className="size-4" />
+              {ta("adoptedAside", { time: relativeDays(pet.adoptedOn ?? now, now, locale) })}
+            </p>
+          ) : stale ? (
             <p className="flex items-start gap-2 rounded-md bg-cream-50 p-3 text-sm font-semibold text-warning">
               <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
               {t("staleWarning")}
@@ -125,7 +133,7 @@ async function Profile({ params }: { params: Params }) {
             <p className="rounded-md bg-cream-50 p-3 text-sm">{t("pendingNote")}</p>
           )}
 
-          <AdoptActions petCode={pet.code} petName={pet.name} partnerName={partner.name} />
+          {!adopted && <AdoptActions petCode={pet.code} petName={pet.name} partnerName={partner.name} />}
           <div className="border-t border-border pt-4">
             <ShareActions shareUrl={shareUrl} />
           </div>
@@ -188,6 +196,12 @@ async function Profile({ params }: { params: Params }) {
           </section>
         </div>
       </div>
+
+      {adopted && (
+        <Suspense fallback={<div aria-hidden="true" className="h-96 rounded-lg bg-white shadow-soft" />}>
+          <AfterSection pet={pet} locale={locale} now={now} />
+        </Suspense>
+      )}
     </div>
   );
 }

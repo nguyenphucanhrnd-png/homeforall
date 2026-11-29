@@ -1,0 +1,423 @@
+{
+ "source": "after_adoption.template.csv",
+ "adoptions": [
+  {
+   "id": "adp-hfa-0004",
+   "petCode": "HFA-0004",
+   "adopterFirstName": "Lan",
+   "adoptedDaysAgo": 75,
+   "consentRescueShare": true
+  },
+  {
+   "id": "adp-hfa-0003",
+   "petCode": "HFA-0003",
+   "adopterFirstName": "Minh",
+   "adoptedDaysAgo": 75,
+   "consentRescueShare": true
+  },
+  {
+   "id": "adp-hfa-0008",
+   "petCode": "HFA-0008",
+   "adopterFirstName": "Vy",
+   "adoptedDaysAgo": 60,
+   "consentRescueShare": true
+  },
+  {
+   "id": "adp-hfa-0006",
+   "petCode": "HFA-0006",
+   "adopterFirstName": "Gia đình cô Hoa",
+   "adoptedDaysAgo": 70,
+   "consentRescueShare": true
+  },
+  {
+   "id": "adp-hfa-0010",
+   "petCode": "HFA-0010",
+   "adopterFirstName": "Khoa",
+   "adoptedDaysAgo": 40,
+   "consentRescueShare": true
+  },
+  {
+   "id": "adp-hfa-0001",
+   "petCode": "HFA-0001",
+   "adopterFirstName": "Thảo",
+   "adoptedDaysAgo": 90,
+   "consentRescueShare": true
+  }
+ ],
+ "updates": [
+  {
+   "id": "upd-hfa-0004-d003",
+   "adoptionId": "adp-hfa-0004",
+   "petCode": "HFA-0004",
+   "day": 3,
+   "kind": "checkin",
+   "mood": "shy",
+   "energy": "low",
+   "appetite": "normal",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé trốn dưới gầm giường cả ngày, tối yên tĩnh thì ra ăn và dùng khay cát.",
+    "en": "Hid under the bed all day; came out to eat and use the litter tray once the house was quiet."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0004-d010",
+   "adoptionId": "adp-hfa-0004",
+   "petCode": "HFA-0004",
+   "day": 10,
+   "kind": "checkin",
+   "mood": "calm",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé đã tự ra ngồi cạnh ghế sofa và nhìn mình làm việc.",
+    "en": "She now sits by the sofa and watches me work on her own."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0004-d030",
+   "adoptionId": "adp-hfa-0004",
+   "petCode": "HFA-0004",
+   "day": 30,
+   "kind": "photo",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé bắt đầu đuổi theo cây câu mèo. Mình để ý bé hay chọn góc cửa sổ buổi sáng.",
+    "en": "She chases the feather wand now, and always picks the sunny window corner in the morning."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0004-d075",
+   "adoptionId": "adp-hfa-0004",
+   "petCode": "HFA-0004",
+   "day": 75,
+   "kind": "milestone",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Lần đầu bé nằm ngửa bụng cho mình vuốt. Cảm ơn nhóm cứu hộ đã kiên nhẫn với bé.",
+    "en": "First time she rolled over for a belly rub. Thank you to the rescue team for being patient with her."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0003-d003",
+   "adoptionId": "adp-hfa-0003",
+   "petCode": "HFA-0003",
+   "day": 3,
+   "kind": "checkin",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": 1,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé nghịch cả ngày rồi ngủ gục trong lòng bàn tay. Ăn đủ 4 bữa nhỏ.",
+    "en": "Plays all day then falls asleep in my hands. Eating four small meals."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0003-d021",
+   "adoptionId": "adp-hfa-0003",
+   "petCode": "HFA-0003",
+   "day": 21,
+   "kind": "photo",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": 1.4,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé tăng cân đều, bắt đầu leo được lên ghế.",
+    "en": "Steady weight gain, and he can now climb onto the chair."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0003-d045",
+   "adoptionId": "adp-hfa-0003",
+   "petCode": "HFA-0003",
+   "day": 45,
+   "kind": "vet",
+   "mood": "happy",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": 1.9,
+   "vetVisit": true,
+   "note": {
+    "vi": "Đưa bé đi tái khám theo lịch bác sĩ, bé khỏe và hợp tác. Bác sĩ hẹn lần khám kế tiếp.",
+    "en": "Took him for his scheduled check-up; he was healthy and calm. The vet booked the next visit."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0003-d075",
+   "adoptionId": "adp-hfa-0003",
+   "petCode": "HFA-0003",
+   "day": 75,
+   "kind": "milestone",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": 2.5,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé đã gấp đôi cân nặng so với ngày về nhà và vẫn nghịch như cũ.",
+    "en": "He has more than doubled his weight since coming home and is still full of energy."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0008-d007",
+   "adoptionId": "adp-hfa-0008",
+   "petCode": "HFA-0008",
+   "day": 7,
+   "kind": "checkin",
+   "mood": "calm",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.6,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé thích nằm trên bậu cửa sổ. Ăn uống và đi vệ sinh bình thường.",
+    "en": "She loves the window sill. Eating and litter habits are normal."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0008-d028",
+   "adoptionId": "adp-hfa-0008",
+   "petCode": "HFA-0008",
+   "day": 28,
+   "kind": "vet",
+   "mood": "calm",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.7,
+   "vetVisit": true,
+   "note": {
+    "vi": "Bé đã được triệt sản, hồi phục tốt và đã ăn lại bình thường.",
+    "en": "She has been spayed, is recovering well and is eating normally again."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0008-d060",
+   "adoptionId": "adp-hfa-0008",
+   "petCode": "HFA-0008",
+   "day": 60,
+   "kind": "photo",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.9,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé tròn trịa hơn một chút và rất quấn người.",
+    "en": "A little rounder now, and very affectionate."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0006-d005",
+   "adoptionId": "adp-hfa-0006",
+   "petCode": "HFA-0006",
+   "day": 5,
+   "kind": "checkin",
+   "mood": "calm",
+   "energy": "low",
+   "appetite": "normal",
+   "weightKg": 4.1,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé lớn tuổi nên ngủ nhiều, thích nằm cạnh cô xem tivi.",
+    "en": "He is an older cat who sleeps a lot and likes to lie next to us while we watch TV."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0006-d030",
+   "adoptionId": "adp-hfa-0006",
+   "petCode": "HFA-0006",
+   "day": 30,
+   "kind": "vet",
+   "mood": "calm",
+   "energy": "low",
+   "appetite": "normal",
+   "weightKg": 4,
+   "vetVisit": true,
+   "note": {
+    "vi": "Cô đưa bé đi khám tổng quát, bác sĩ nói bé ổn và dặn theo dõi cân nặng mỗi tháng.",
+    "en": "We took him for a general check-up; the vet said he is doing fine and asked us to track his weight monthly."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0006-d070",
+   "adoptionId": "adp-hfa-0006",
+   "petCode": "HFA-0006",
+   "day": 70,
+   "kind": "photo",
+   "mood": "happy",
+   "energy": "low",
+   "appetite": "normal",
+   "weightKg": 4.1,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé có chỗ ngủ yêu thích mới bên cạnh chậu cây.",
+    "en": "He has found a new favourite sleeping spot beside the plant pot."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0010-d002",
+   "adoptionId": "adp-hfa-0010",
+   "petCode": "HFA-0010",
+   "day": 2,
+   "kind": "checkin",
+   "mood": "anxious",
+   "energy": "low",
+   "appetite": "poor",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé ăn ít vì còn lạ nhà, mắt hơi chảy nước. Mình sẽ đưa bé đi khám.",
+    "en": "He is eating little while he settles in and his eye is a bit watery. I'm taking him to the vet."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0010-d004",
+   "adoptionId": "adp-hfa-0010",
+   "petCode": "HFA-0010",
+   "day": 4,
+   "kind": "vet",
+   "mood": "calm",
+   "energy": "normal",
+   "appetite": "normal",
+   "weightKg": null,
+   "vetVisit": true,
+   "note": {
+    "vi": "Bác sĩ đã khám và kê thuốc nhỏ mắt. Mình đang theo dõi hằng ngày.",
+    "en": "The vet examined him and prescribed eye drops. I'm checking on him every day."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0010-d012",
+   "adoptionId": "adp-hfa-0010",
+   "petCode": "HFA-0010",
+   "day": 12,
+   "kind": "checkin",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Mắt bé sạch dần và bé ăn lại đầy đủ.",
+    "en": "His eye is clearing up and he is eating well again."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0010-d040",
+   "adoptionId": "adp-hfa-0010",
+   "petCode": "HFA-0010",
+   "day": 40,
+   "kind": "photo",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": null,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé đã quen nhà, thích nhảy lên kệ sách.",
+    "en": "He has settled in and loves jumping onto the bookshelf."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0001-d005",
+   "adoptionId": "adp-hfa-0001",
+   "petCode": "HFA-0001",
+   "day": 5,
+   "kind": "checkin",
+   "mood": "playful",
+   "energy": "high",
+   "appetite": "good",
+   "weightKg": 3.3,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé khám phá khắp nhà rất nhanh. Mình cho bé làm quen với bạn mèo cũ từng bước.",
+    "en": "Exploring the whole flat quickly. I'm introducing her to my other cat step by step."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0001-d020",
+   "adoptionId": "adp-hfa-0001",
+   "petCode": "HFA-0001",
+   "day": 20,
+   "kind": "photo",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.4,
+   "vetVisit": false,
+   "note": {
+    "vi": "Hai bạn đã ngủ cùng một chiếc ghế mà không gầm gừ.",
+    "en": "The two of them shared a chair without any hissing."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0001-d050",
+   "adoptionId": "adp-hfa-0001",
+   "petCode": "HFA-0001",
+   "day": 50,
+   "kind": "checkin",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.6,
+   "vetVisit": false,
+   "note": {
+    "vi": "Bé tăng cân nhẹ và vẫn rất năng động.",
+    "en": "A little weight gain and still very active."
+   },
+   "photos": []
+  },
+  {
+   "id": "upd-hfa-0001-d090",
+   "adoptionId": "adp-hfa-0001",
+   "petCode": "HFA-0001",
+   "day": 90,
+   "kind": "milestone",
+   "mood": "happy",
+   "energy": "normal",
+   "appetite": "good",
+   "weightKg": 3.6,
+   "vetVisit": false,
+   "note": {
+    "vi": "Tròn 3 tháng ở nhà mới. Bé đã là một thành viên không thể thiếu.",
+    "en": "Three months in her new home. She is now an essential member of the family."
+   },
+   "photos": []
+  }
+ ]
+}

@@ -66,6 +66,9 @@ next-env.d.ts
 # Demo report store (private photos, signing key): never commit
 /.data/
 
+# Plain adoption codes printed by scripts/seed-after-adoption.mjs / issue-adoption-code.mjs: never commit
+/data/adoption-codes.local.csv
+
 # Real reference photos: never commit (folder contract)
 /design-refs/real-photos/
 

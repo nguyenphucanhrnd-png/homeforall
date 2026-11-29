@@ -66,6 +66,8 @@ export type Pet = {
   story: Localized;
   idealHome: Localized;
   status: PetStatus;
+  /** Set when status is "adopted" (start of the "Sau khi về nhà" timeline). */
+  adoptedOn: Date | null;
   publishedAt: Date;
   lastConfirmedAt: Date;
   partnerSlug: string;

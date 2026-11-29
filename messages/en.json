@@ -957,5 +957,224 @@
     },
     "skip": "Just look around",
     "reopen": "What do you need?"
+  },
+  "after": {
+    "sectionTitle": "Life after adoption",
+    "chipDays": "Home · {days, plural, one {# day} other {# days}}",
+    "adopterLine": "New family: {name}",
+    "summary": "Latest ({time}): {text}",
+    "dayLabel": "Day {day} at home",
+    "rescueNote": "A note from the rescue group",
+    "adoptedAside": "Went to a new home {time}.",
+    "empty": {
+      "title": "No public updates yet",
+      "body": "When the new family shares how {name} is doing, updates will appear here."
+    },
+    "health": {
+      "title": "Latest health",
+      "asOf": "From the update on {date}",
+      "mood": "Mood",
+      "energy": "Energy",
+      "appetite": "Appetite",
+      "weight": "Weight",
+      "weightValue": "{kg} kg",
+      "sparkLabel": "{name}'s weight over {count} records: from {first} kg (day {firstDay}) to {last} kg (day {lastDay}).",
+      "sparkStart": "Day {day}",
+      "sparkEnd": "Day {day}",
+      "lastVet": "Last vet visit",
+      "nextDue": "Next check-up",
+      "none": "Not recorded",
+      "disclaimer": "Shared by the adopter; not a substitute for veterinary advice."
+    },
+    "moods": {
+      "happy": "Happy",
+      "calm": "Calm",
+      "shy": "Shy",
+      "playful": "Playful",
+      "anxious": "Anxious"
+    },
+    "energies": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High"
+    },
+    "appetites": {
+      "poor": "Poor",
+      "normal": "Normal",
+      "good": "Good"
+    },
+    "kinds": {
+      "checkin": "Check-in",
+      "photo": "Photos",
+      "vet": "Vet visit",
+      "milestone": "Milestone"
+    },
+    "filter": {
+      "label": "Filter the diary",
+      "all": "All",
+      "health": "Health",
+      "photos": "Photos",
+      "milestones": "Milestones"
+    },
+    "timelineTitle": "Diary",
+    "more": "Show more",
+    "noMatch": "No updates in this view yet.",
+    "thanks": "Thank you ♥",
+    "thanksCount": "{count, plural, one {# thank-you} other {# thank-yous}}",
+    "thanksDone": "Thanks sent",
+    "menu": "More options",
+    "report": "Report",
+    "reportTitle": "Report this update",
+    "reportReason": "Reason",
+    "reportReasons": {
+      "personal_info": "Shows personal information",
+      "not_this_pet": "Not this pet",
+      "inappropriate": "Inappropriate content",
+      "other": "Something else"
+    },
+    "reportSend": "Send report",
+    "reportDone": "Thank you. An admin will review this update.",
+    "photoAlt": "Photo of {name} – day {day} in the new home",
+    "photoOpen": "Enlarge photo {n} from day {day}",
+    "lightbox": {
+      "title": "Photos of {name}",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "close": "Close",
+      "position": "{n} / {total}"
+    },
+    "visibility": {
+      "label": "Who can see this?",
+      "public": "Public",
+      "rescue": "Rescue group only",
+      "private": "Only me",
+      "publicHint": "Anyone can see it on the pet's profile.",
+      "rescueHint": "You and the rescue group that placed the pet.",
+      "privateHint": "Only you, like a private diary."
+    },
+    "hidden": "Hidden by an admin",
+    "unavailable": "This feature is being switched on. Please come back later.",
+    "claim": {
+      "open": "Are you this pet's adopter?",
+      "title": "Confirm you adopted {name}",
+      "intro": "Enter the adoption code the rescue group gave you at handover.",
+      "code": "Adoption code (8 characters)",
+      "firstName": "Your name",
+      "firstNameHint": "First name only, e.g. “Lan” or “The Hoa family”. It is shown publicly with your updates.",
+      "consent": "I agree to share updates about the pet with the rescue group that placed them.",
+      "submit": "Confirm",
+      "submitting": "Checking…",
+      "success": "Confirmed. You can now share how {name} is doing.",
+      "errors": {
+        "bad_code": "That code did not work. Please check it with the rescue group.",
+        "rate_limited": "Too many attempts. Please wait a while and try again.",
+        "invalid": "Please check the fields and tick the consent box.",
+        "generic": "Something went wrong. Please try again later."
+      }
+    },
+    "composer": {
+      "open": "Share how they're doing",
+      "title": "Update on {name}",
+      "step": "Step {n}/3",
+      "next": "Next",
+      "back": "Back",
+      "stepHow": "How are they?",
+      "stepCare": "Health",
+      "stepShare": "Note and photos",
+      "weight": "Weight (kg, optional)",
+      "weightHint": "0.1 to 40 kg, one decimal.",
+      "vet": "Did you visit the vet today?",
+      "nextDue": "Next check-up date (optional)",
+      "note": "Note",
+      "noteCounter": "{count}/500",
+      "noteHint": "No phone numbers, emails or links.",
+      "photos": "Photos (up to 6)",
+      "photoHint": "Only photos of the pet; avoid people's faces, number plates and addresses.",
+      "addPhotos": "Choose photos",
+      "removePhoto": "Remove photo {n}",
+      "photoPreviewAlt": "Photo to post, number {n}",
+      "preparing": "Preparing photos…",
+      "worried": "I'm a bit worried",
+      "worriedHint": "Tick this if something about the pet's health is on your mind.",
+      "clear": "Clear",
+      "publish": "Post update",
+      "publishing": "Posting… {percent}%",
+      "success": "Update posted.",
+      "viewTimeline": "View the diary",
+      "photoFailed": "Could not read “{name}”; it will not be posted.",
+      "errors": {
+        "note_contact": "The note contains a phone number, email or link. Please remove it.",
+        "note_too_long": "Notes are limited to 500 characters.",
+        "photo_type": "Only JPEG, PNG, WebP or HEIC photos.",
+        "photo_too_large": "Each photo can be up to 8 MB.",
+        "photo_unreadable": "One photo could not be read. Please try another.",
+        "photo_limit": "Up to 6 photos per update.",
+        "rate_limited": "You have posted a lot today. Please try again tomorrow.",
+        "invalid": "Pick at least one option or write a few words.",
+        "forbidden": "This browser has not been confirmed as the pet's adopter.",
+        "generic": "Something went wrong. Please try again later."
+      }
+    },
+    "edit": {
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "confirmDelete": "Delete this update? This cannot be undone.",
+      "removePhoto": "Remove photo {n}",
+      "saved": "Saved.",
+      "deleted": "Update deleted."
+    },
+    "concern": {
+      "text": "If the pet eats very little, vomits, has diarrhoea or is lethargic for more than 24 hours, contact a vet.",
+      "cta": "Open the vet map"
+    },
+    "cadence": {
+      "text": "{name} has been home for {day} days. Would you share how they're doing?",
+      "cta": "Update now",
+      "dismiss": "Later"
+    },
+    "ownerNote": "You are viewing as the adopter: “Rescue group only” and “Only me” updates are visible to you alone.",
+    "myPets": {
+      "title": "My pets",
+      "lead": "Pets this browser has been confirmed as the adopter of.",
+      "empty": "No pets yet. Open a pet's profile and choose “Are you this pet's adopter?” to start.",
+      "lastUpdate": "Last update {time}",
+      "noUpdate": "No updates yet",
+      "open": "Open {name}'s page",
+      "browse": "See pets who found a home"
+    },
+    "card": {
+      "days": "Home · {days, plural, one {# day} other {# days}}",
+      "latestAlt": "Latest photo of {name}"
+    },
+    "list": {
+      "label": "Status",
+      "available": "Looking for a home",
+      "adopted": "Found a home"
+    },
+    "followUp": {
+      "title": "Post-adoption follow-up",
+      "lead": "Pets your group placed and the latest updates from their new families. Read-only.",
+      "key": "Group access key",
+      "keySubmit": "Open the list",
+      "keyWrong": "That access key is not right.",
+      "notConfigured": "This page is not switched on yet.",
+      "org": "Group",
+      "allOrgs": "All groups",
+      "filter": "Filter",
+      "cols": {
+        "pet": "Pet",
+        "adopter": "Adopter",
+        "days": "At home",
+        "last": "Last update",
+        "latest": "Latest check-in"
+      },
+      "days": "{days, plural, one {# day} other {# days}}",
+      "stale": "No update for > 30 days",
+      "never": "None yet",
+      "empty": "No adopted pets yet.",
+      "noConsent": "The family has not agreed to share: public updates only."
+    }
   }
 }
