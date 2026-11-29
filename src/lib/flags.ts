@@ -25,3 +25,11 @@ export const SHOW_PROTOTYPE_NOTICE = true;
 export const FEATURE_ENTRY_INTENT = !["off", "false", "0"].includes(
   (process.env.NEXT_PUBLIC_ENTRY_INTENT ?? "").trim().toLowerCase(),
 );
+
+/**
+ * Opening joke gate "Chó & mèo là…" on the home page, shown before the intent dialog.
+ * On by default; set NEXT_PUBLIC_ENTRY_GATE=off (or false/0) to skip it entirely.
+ */
+export const FEATURE_ENTRY_GATE = !["off", "false", "0"].includes(
+  (process.env.NEXT_PUBLIC_ENTRY_GATE ?? "").trim().toLowerCase(),
+);

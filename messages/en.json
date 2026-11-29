@@ -942,6 +942,24 @@
       "invalid": "Please check the input."
     }
   },
+  "entryGate": {
+    "title": "Dogs & cats are…",
+    "options": {
+      "pets": "Pets",
+      "food": "Food",
+      "cuties": "Cute bbies"
+    },
+    "skip": "Skip",
+    "stuck": "Try refreshing the page 🐾",
+    "refresh": "Refresh",
+    "gag": {
+      "heading": "502 Bad Gateway",
+      "message": "GET OUT !!!",
+      "stuck": "Try refreshing 🐾",
+      "refresh": "Refresh",
+      "srNote": "This is a joke from HomeForAll — refresh the page to continue."
+    }
+  },
   "entryIntent": {
     "title": "What do you need today?",
     "subtitle": "Pick one and we'll take you straight there.",
