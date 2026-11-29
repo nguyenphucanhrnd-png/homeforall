@@ -8,7 +8,7 @@ import { usePathname } from "@/i18n/navigation";
 import { afterFirstPaint } from "@/lib/first-visit";
 import { setScrollLock } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
-import { resolveEntryGate, setEntryGateStatus } from "./gate-state";
+import { resolveEntryGate, setEntryGateStatus, type EntryGateExit } from "./gate-state";
 import { ENTRY_GATE_OPTIONS, type EntryGateOption } from "./options";
 
 /** Delay before the quiet "try refreshing" line appears (gate and 502). */
@@ -47,14 +47,21 @@ export function EntryGate() {
     setScrollLock(true);
   }, [go]);
 
-  /** Pets, Cute bbies, Skip and Esc: close and hand over to the intent dialog. */
-  const proceed = useCallback(() => {
-    if (phaseRef.current !== "asking") return;
-    go("done");
-    ref.current?.close();
-    setScrollLock(false);
-    setEntryGateStatus("done");
-  }, [go]);
+  /**
+   * Close and hand over to the intent dialog. `answer` (Pets, Cute bbies) always opens it;
+   * `skip` (Skip link, Esc) opens it only if it has not been seen this session.
+   */
+  const proceed = useCallback(
+    (via: Exclude<EntryGateExit, "none">) => {
+      if (phaseRef.current !== "asking") return;
+      go("done");
+      ref.current?.close();
+      setScrollLock(false);
+      setEntryGateStatus("done", via);
+    },
+    [go],
+  );
+  const skip = useCallback(() => proceed("skip"), [proceed]);
 
   const gag = useCallback(() => {
     if (phaseRef.current !== "asking") return;
@@ -69,7 +76,7 @@ export function EntryGate() {
     if (status !== "asking" || phaseRef.current !== "idle") return;
     if (pathname !== "/") {
       // Left the home page before the gate opened: never ask on another page.
-      setEntryGateStatus("done");
+      setEntryGateStatus("done", "skip");
       return;
     }
     return afterFirstPaint(open);
@@ -94,10 +101,10 @@ export function EntryGate() {
     if (option.action === "gag") return gag();
     if (option.id === "cuties") {
       setReacting(true);
-      setTimeout(proceed, REACTION_MS);
+      setTimeout(() => proceed("answer"), REACTION_MS);
       return;
     }
-    proceed();
+    proceed("answer");
   };
 
   return (
@@ -109,10 +116,10 @@ export function EntryGate() {
         // Esc = Skip. Keep the close in our hands so the state stays in sync.
         onCancel={(e) => {
           e.preventDefault();
-          proceed();
+          skip();
         }}
         // Safety net (e.g. a browser force-closing on repeated Esc).
-        onClose={proceed}
+        onClose={skip}
         data-testid="entry-gate"
         className={cn(
           "m-auto w-[min(640px,calc(100vw-32px))] max-w-none rounded-lg bg-white p-0 text-ink shadow-lift backdrop:bg-navy-900/60",
@@ -152,7 +159,7 @@ export function EntryGate() {
           <div className="flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={proceed}
+              onClick={skip}
               className="cursor-pointer text-sm text-muted underline hover:text-ink"
             >
               {t("skip")}
