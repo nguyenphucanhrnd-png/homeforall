@@ -19,6 +19,12 @@ const SUPABASE_STUB = `
   $$;
   grant usage on schema auth to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated, service_role;
+  -- Supabase installs pgcrypto in "extensions"; PGlite has none, so stub digest(…, 'sha256').
+  create schema extensions;
+  create function extensions.digest(data text, type text) returns bytea language sql immutable as $$
+    select sha256(convert_to(data, 'UTF8'))
+  $$;
+  grant usage on schema extensions to anon, authenticated, service_role;
 `;
 
 const MIGRATIONS_DIR = join(process.cwd(), "supabase", "migrations");

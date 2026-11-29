@@ -262,6 +262,8 @@ export type RouteWorld = {
 export const ROUTES: Record<string, RouteWorld> = {
   "/pets": { sceneHeader: { still: "pets-header", plate: "s06", frame: "poster" }, chip: 4, promiseKey: "pets", backToStory: "/#journey-4" },
   "/pets/[code]": { sceneHeader: null, chip: 4, backToStory: "/#journey-4" },
+  // The adopter's own page (beat 6, follow-up): calm, no scene.
+  "/my-pets": { sceneHeader: null, chip: 6, backToStory: "/#journey-6" },
   "/foster": { sceneHeader: { still: "foster-header", plate: "s05", frame: "last" }, chip: 3, promiseKey: "foster", backToStory: "/#journey-3" },
   "/volunteer": { sceneHeader: { still: "volunteer-header", plate: "s03", frame: "last" }, chip: 1, promiseKey: "volunteer", backToStory: "/#journey-1" },
   "/learn": { sceneHeader: { still: "care-header", plate: "s04", frame: "poster" }, chip: 2, promiseKey: "learn", backToStory: "/#journey-2" },

@@ -31,6 +31,11 @@ const flag = z
 
 /** Every filter lives in the URL (deep-linkable, prompt §8). Unknown values are dropped, not errors. */
 export const petFiltersSchema = z.object({
+  // "Đang tìm nhà | Đã có nhà" (segmented control, not counted as a filter).
+  status: z
+    .union([z.string(), z.array(z.string())])
+    .optional()
+    .transform((v) => ((Array.isArray(v) ? v[0] : v) === "adopted" ? "adopted" : "available") as "available" | "adopted"),
   species: many(SPECIES),
   // `?ward=an-khanh,an-phu` (shareable); repeated `ward=` (no-JS form) also works.
   // OR within the group; unknown slugs are dropped.
@@ -98,7 +103,7 @@ export function isStale(pet: Pet, now: Date) {
 function matches(pet: Pet, f: PetFilters) {
   const inList = <T>(list: readonly T[], value: T) => list.length === 0 || list.includes(value);
   return (
-    LISTED_STATUSES.includes(pet.status) &&
+    (f.status === "adopted" ? pet.status === "adopted" : LISTED_STATUSES.includes(pet.status)) &&
     inList(f.species, pet.species) &&
     inList(f.ward, pet.ward) &&
     inList(f.age, pet.ageRange) &&
@@ -114,8 +119,11 @@ function matches(pet: Pet, f: PetFilters) {
 /** Filters, then sorts; listings unconfirmed for 14+ days always rank below fresh ones (R5). */
 export function filterPets(pets: readonly Pet[], f: PetFilters, now: Date): Pet[] {
   const key = f.sort === "newest" ? "publishedAt" : "lastConfirmedAt";
-  return pets
-    .filter((p) => matches(p, f))
+  const filtered = pets.filter((p) => matches(p, f));
+  if (f.status === "adopted")
+    // Newest homes first; "stale" means nothing once a pet has a family.
+    return filtered.sort((a, b) => (b.adoptedOn?.getTime() ?? 0) - (a.adoptedOn?.getTime() ?? 0));
+  return filtered
     .sort((a, b) => {
       const stale = Number(isStale(a, now)) - Number(isStale(b, now));
       return stale !== 0 ? stale : b[key].getTime() - a[key].getTime();

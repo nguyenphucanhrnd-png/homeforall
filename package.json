@@ -15,7 +15,11 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "images:partners": "node scripts/build-partner-logos.mjs",
     "geo:vets": "node scripts/geocode-vets.mjs",
-    "seed:spots": "node scripts/seed-spots.mjs"
+    "seed:spots": "node scripts/seed-spots.mjs",
+    "images:after": "node scripts/build-after-images.mjs",
+    "seed:after": "node scripts/seed-after-adoption.mjs",
+    "after:issue-code": "node scripts/issue-adoption-code.mjs",
+    "after:hide": "node scripts/hide-update.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

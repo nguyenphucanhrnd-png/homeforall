@@ -9,7 +9,7 @@ const DAY = 86_400_000;
 const ago = (now: Date, days: number) => new Date(now.getTime() - days * DAY);
 
 type HealthSpec = Partial<Record<HealthEventType, number | "planned">>;
-type Spec = Omit<Pet, "publishedAt" | "lastConfirmedAt" | "health" | "isDemo" | "look" | "photos"> & {
+type Spec = Omit<Pet, "publishedAt" | "lastConfirmedAt" | "health" | "isDemo" | "look" | "photos" | "adoptedOn"> & {
   publishedDaysAgo: number;
   confirmedDaysAgo: number;
   health: HealthSpec;
@@ -184,6 +184,7 @@ export function buildDemoPets(now: Date): Pet[] {
       clinic: when === "planned" ? undefined : CLINIC,
     })),
     photos: [],
+    adoptedOn: null,
     isDemo: true,
   }));
 }
