@@ -8,7 +8,7 @@ import { usePathname } from "@/i18n/navigation";
 import { afterFirstPaint } from "@/lib/first-visit";
 import { setScrollLock } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
-import { markEntryGateDone, resolveEntryGate, setEntryGateStatus } from "./gate-state";
+import { resolveEntryGate, setEntryGateStatus } from "./gate-state";
 import { ENTRY_GATE_OPTIONS, type EntryGateOption } from "./options";
 
 /** Delay before the quiet "try refreshing" line appears (gate and 502). */
@@ -21,7 +21,7 @@ type Phase = "idle" | "asking" | "gag" | "done";
 /**
  * Opening joke gate on `/`: "Chó & mèo là…" → Pets / Food / Cute bbies.
  * Pets and Cute bbies continue to the intent dialog; Food shows a plain 502 joke screen
- * until the visitor refreshes. Once per session; never on deep links or for bots.
+ * until the visitor refreshes. Asks on every load of `/`; never on deep links or for bots.
  * Native <dialog> + showModal(): focus trap, Esc and inert background come from the browser.
  */
 export function EntryGate() {
@@ -42,7 +42,6 @@ export function EntryGate() {
   const open = useCallback(() => {
     const dialog = ref.current;
     if (!dialog || dialog.open || phaseRef.current !== "idle") return;
-    markEntryGateDone();
     go("asking");
     dialog.showModal();
     setScrollLock(true);
@@ -59,7 +58,6 @@ export function EntryGate() {
 
   const gag = useCallback(() => {
     if (phaseRef.current !== "asking") return;
-    markEntryGateDone(); // before the 502, so a refresh skips the gate
     setEntryGateStatus("gag");
     go("gag");
     ref.current?.close(); // the page stays scroll-locked under the 502

@@ -7,37 +7,20 @@ import { isBot } from "@/lib/first-visit";
 /** `asking`: the gate will show / is showing. `gag`: the 502 joke is up (until refresh). */
 export type EntryGateStatus = "asking" | "gag" | "done";
 
-const DONE_KEY = "hfa:entry-gate-done";
 const DONE_EVENT = "hfa:entry-gate-done";
 /** `?skip-gate=1` skips the gate (urgent visitors, shared links, testing). */
 export const ENTRY_GATE_SKIP_PARAM = "skip-gate";
 
-// Decided once per page load (the first caller decides; later navigation never re-asks).
+// Decided once per page load: every load/refresh of `/` asks again (product decision 2026-11-29);
+// client-side navigation back to `/` does not re-ask.
 let status: EntryGateStatus | null = null;
-
-function doneThisSession() {
-  try {
-    return sessionStorage.getItem(DONE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-/** Set before the gate shows (and again before the 502), so a refresh skips it. */
-export function markEntryGateDone() {
-  try {
-    sessionStorage.setItem(DONE_KEY, "1");
-  } catch {
-    // Storage blocked: the gate simply asks again next time.
-  }
-}
 
 function shouldAsk(pathname: string) {
   if (!FEATURE_ENTRY_GATE || pathname !== "/") return false;
   // Deep links (any hash, including the intent dialog's #need) go straight to the page.
   if (location.hash) return false;
   if (new URLSearchParams(location.search).get(ENTRY_GATE_SKIP_PARAM) === "1") return false;
-  return !doneThisSession() && !isBot();
+  return !isBot();
 }
 
 /** Current status; decides it on first call. `pathname` is locale-less (next-intl). */
