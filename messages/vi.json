@@ -942,6 +942,24 @@
       "invalid": "Dữ liệu chưa hợp lệ."
     }
   },
+  "entryGate": {
+    "title": "Chó & mèo là…",
+    "options": {
+      "pets": "Thú cưng",
+      "food": "Đồ ăn",
+      "cuties": "Mấy bé siêu cưng"
+    },
+    "skip": "Bỏ qua",
+    "stuck": "Thử làm mới trang nhé 🐾",
+    "refresh": "Làm mới",
+    "gag": {
+      "heading": "502 Bad Gateway",
+      "message": "GET OUT !!!",
+      "stuck": "Thử làm mới trang 🐾",
+      "refresh": "Làm mới",
+      "srNote": "Đây chỉ là trò đùa của HomeForAll — làm mới trang để tiếp tục."
+    }
+  },
   "entryIntent": {
     "title": "Hôm nay bạn cần gì?",
     "subtitle": "Chọn một mục, mình đưa bạn tới đúng chỗ.",

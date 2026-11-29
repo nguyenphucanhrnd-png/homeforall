@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
+import { afterFirstPaint, isBot } from "@/lib/first-visit";
 import { setScrollLock } from "@/lib/scroll-lock";
+import { onEntryGateDone } from "@/components/entry-gate/gate-state";
 import { cn } from "@/lib/utils";
 import { ENTRY_INTENTS, type EntryIntent } from "./intents";
 
@@ -30,27 +32,6 @@ function markSeen() {
   } catch {
     // Storage blocked: the dialog may show again on the next home visit, which is fine.
   }
-}
-
-function isBot() {
-  return navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
-}
-
-/** Wait until the page has painted and settled, so the dialog never competes with the hero (LCP). */
-function afterFirstPaint(run: () => void) {
-  let idle = 0;
-  let timer = 0;
-  const schedule = () => {
-    if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(run, { timeout: 2000 });
-    else timer = setTimeout(run, 400) as unknown as number;
-  };
-  if (document.readyState === "complete") schedule();
-  else window.addEventListener("load", schedule, { once: true });
-  return () => {
-    window.removeEventListener("load", schedule);
-    if (idle) window.cancelIdleCallback(idle);
-    if (timer) clearTimeout(timer);
-  };
 }
 
 /**
@@ -85,7 +66,15 @@ export function EntryIntentDialog() {
     if (pathname !== "/") return;
     const asked = location.hash === ENTRY_INTENT_HASH;
     if (!asked && (location.hash || seenThisSession() || isBot())) return;
-    return afterFirstPaint(() => show(null));
+    // Chain: entry gate first (if it shows), then this dialog.
+    let stopWaiting = () => {};
+    const stopPaint = afterFirstPaint(() => {
+      stopWaiting = onEntryGateDone("/", () => show(null));
+    });
+    return () => {
+      stopPaint();
+      stopWaiting();
+    };
   }, [pathname, show]);
 
   // Footer link (any page), or a #need link followed on the same page.
@@ -116,7 +105,8 @@ export function EntryIntentDialog() {
 
   const onClosed = () => {
     setScrollLock(false);
-    if (location.hash === ENTRY_INTENT_HASH) history.replaceState(history.state, "", location.pathname + location.search);
+    if (location.hash === ENTRY_INTENT_HASH)
+      history.replaceState(history.state, "", location.pathname + location.search);
     if (!navigating.current) opener.current?.focus();
   };
 
